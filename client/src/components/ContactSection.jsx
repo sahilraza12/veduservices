@@ -25,21 +25,30 @@ export default function ContactSection({ selectedCourse }) {
     setLoading(true);
     setError("");
 
+    const { name, interestedIn } = formData;
+
     try {
       await submitEnquiry({
         ...formData,
         source: "Website Contact Form",
       });
-      window.open(
-        `https://wa.me/917986067505?text=${encodeURIComponent(
-          `Hi, I am ${formData.name}. I am interested in ${formData.interestedIn}. Please guide me.`
-        )}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+
       setSubmitted(true);
       setFormData({ name: "", phone: "", email: "", interestedIn: "" });
+
+      try {
+        window.open(
+          `https://wa.me/917986067505?text=${encodeURIComponent(
+            `Hi, I am ${name}. I am interested in ${interestedIn}. Please guide me.`
+          )}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      } catch (_) {
+        // Ignore popup blocker errors
+      }
     } catch (err) {
+      console.error("Enquiry submit error:", err);
       setError(
         err.response?.data?.message ||
           (err.code === "ERR_NETWORK"

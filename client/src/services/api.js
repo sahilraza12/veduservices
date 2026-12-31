@@ -127,11 +127,10 @@ export default function ContactForm() {
         {/* Success / Error Alert */}
         {status.message && (
           <div
-            className={`flex items-center gap-2 text-xs font-semibold px-4 py-3 rounded-xl border ${
-              status.type === "success"
-                ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400"
-                : "bg-red-500/10 border-red-500/25 text-red-600 dark:text-red-400"
-            }`}
+            className={`flex items-center gap-2 text-xs font-semibold px-4 py-3 rounded-xl border ${status.type === "success"
+              ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400"
+              : "bg-red-500/10 border-red-500/25 text-red-600 dark:text-red-400"
+              }`}
           >
             {status.type === "success" ? (
               <CheckCircle2 className="w-4 h-4 shrink-0" />
