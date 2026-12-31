@@ -17,9 +17,6 @@ import { submitEnquiry } from "../services/api";
 const LOCATION_URL =
   "https://www.google.co.in/maps/place/V+Education+Services+:+Expert+Career+Counselling+in+Khanna/@30.6999087,76.2254553,17z/data=!3m1!4b1!4m6!3m5!1s0x391011108000e0f1:0x48078b7d2fda6cb3!8m2!3d30.6999087!4d76.2280302!16s%2Fg%2F11z5vxw44g?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
 const WHATSAPP_NUMBER = "917986067505";
-const WHATSAPP_MESSAGE =
-  "Hello,\nMy name is ______.\nI am from ______.\nI am interested in ______ college.\nPlease guide me.";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 export default function ContactPage({ selectedCourse = "" }) {
   const [formData, setFormData] = useState({
@@ -46,7 +43,12 @@ export default function ContactPage({ selectedCourse = "" }) {
 
     try {
       await submitEnquiry(formData);
-      window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+      const message = `Hello V Education Services,\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nInterested In: ${formData.interestedIn}\nMessage: ${formData.message || "Please guide me."}`;
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
       setSubmitted(true);
       setFormData({
         name: "",

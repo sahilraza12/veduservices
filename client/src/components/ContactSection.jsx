@@ -25,7 +25,7 @@ export default function ContactSection({ selectedCourse }) {
     setLoading(true);
     setError("");
 
-    const { name, interestedIn } = formData;
+    const { name, phone, email, interestedIn } = formData;
 
     try {
       await submitEnquiry({
@@ -39,7 +39,7 @@ export default function ContactSection({ selectedCourse }) {
       try {
         window.open(
           `https://wa.me/917986067505?text=${encodeURIComponent(
-            `Hi, I am ${name}. I am interested in ${interestedIn}. Please guide me.`
+            `Hello V Education Services,\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nInterested In: ${interestedIn}\n\nPlease guide me.`
           )}`,
           "_blank",
           "noopener,noreferrer"
