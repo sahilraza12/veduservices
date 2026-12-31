@@ -57,7 +57,10 @@ export default function ContactPage({ selectedCourse = "" }) {
       });
     } catch (err) {
       setError(
-        err.response?.data?.message || "Something went wrong. Please try again."
+        err.response?.data?.message ||
+          (err.code === "ERR_NETWORK"
+            ? "Unable to reach the server. Please check your connection and try again."
+            : "Something went wrong. Please try again.")
       );
     } finally {
       setLoading(false);
