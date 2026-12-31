@@ -73,27 +73,27 @@ export default function Navbar({ onApplyClick, theme, onThemeToggle }) {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300 px-3 sm:px-5 pt-3 sm:pt-4">
+      <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300 px-2.5 sm:px-5 pt-2.5 sm:pt-4">
         <div
           className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
             scrolled
-              ? "bg-[#0b1024]/90 backdrop-blur-2xl border border-white/10 shadow-[0_12px_40px_rgba(2,6,23,0.48)] px-4 sm:px-5 py-3"
-              : "bg-[#0b1024]/55 backdrop-blur-2xl border border-white/10 shadow-[0_16px_50px_-30px_rgba(99,102,241,0.55)] px-3 sm:px-4 py-3"
+              ? "bg-[#0b1024]/90 backdrop-blur-2xl border border-white/10 shadow-[0_12px_40px_rgba(2,6,23,0.48)] px-3 sm:px-5 py-2.5 sm:py-3"
+              : "bg-[#0b1024]/55 backdrop-blur-2xl border border-white/10 shadow-[0_16px_50px_-30px_rgba(99,102,241,0.55)] px-3 sm:px-4 py-2.5 sm:py-3"
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             {/* Brand Logo */}
-            <Link to="/" className="flex items-center gap-3 group">
+            <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink-0">
               <img
                 src="/Artboard-2_2@4x.png"
                 alt="V Education Services"
-                className="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-105 transition-transform"
+                className="w-9 h-9 sm:w-12 sm:h-12 object-contain group-hover:scale-105 transition-transform shrink-0"
               />
-              <div className="flex flex-col">
-                <span className="text-lg font-extrabold tracking-tight text-white leading-none">
+              <div className="flex flex-col min-w-0">
+                <span className="text-sm sm:text-lg font-extrabold tracking-tight text-white leading-none whitespace-nowrap">
                   V EDUCATION
                 </span>
-                <span className="text-[10px] font-bold tracking-[0.25em] text-cyan-300 uppercase mt-1">
+                <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.25em] text-cyan-300 uppercase mt-0.5 sm:mt-1 whitespace-nowrap">
                   Services
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default function Navbar({ onApplyClick, theme, onThemeToggle }) {
               })}
             </nav>
 
-            {/* Right Actions */}
+            {/* Right Actions (Desktop) */}
             <div className="hidden lg:flex items-center gap-2.5">
               <a
                 href={LOCATION_URL}
@@ -165,52 +165,58 @@ export default function Navbar({ onApplyClick, theme, onThemeToggle }) {
             </div>
 
             {/* Mobile Controls */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
               <a
                 href={LOCATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Office Location"
-                className="p-2 text-cyan-300 bg-white/5 rounded-xl border border-white/10"
+                className="hidden sm:inline-flex p-2 text-cyan-300 bg-white/5 rounded-xl border border-white/10"
               >
-                <MapPin className="w-5 h-5" />
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
               <button
                 onClick={onThemeToggle}
-                className="p-2 text-slate-300 bg-white/5 rounded-xl border border-white/10"
+                className="p-2 text-slate-300 bg-white/5 rounded-xl border border-white/10 cursor-pointer"
                 aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
                 aria-pressed={theme === "light"}
                 title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               >
                 {theme === "dark" ? (
-                  <Sun className="w-5 h-5" />
+                  <Sun className="w-4 h-4 sm:w-5 sm:h-5" />
                 ) : (
-                  <Moon className="w-5 h-5" />
+                  <Moon className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </button>
               <button
                 onClick={() => setSearchOpen(true)}
-                className="p-2 text-slate-300 bg-white/5 rounded-xl border border-white/10"
+                className="p-2 text-slate-300 bg-white/5 rounded-xl border border-white/10 cursor-pointer"
+                aria-label="Search"
               >
-                <Search className="w-5 h-5" />
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-slate-300 bg-white/5 rounded-xl border border-white/10"
+                className="p-2 text-slate-300 bg-white/5 rounded-xl border border-white/10 cursor-pointer"
+                aria-label="Toggle Menu"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? (
+                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                ) : (
+                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
+                )}
               </button>
             </div>
           </div>
 
           {/* Mobile Dropdown */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-4 pt-4 border-t border-white/10 space-y-2 pb-2">
+            <div className="lg:hidden mt-3 pt-3 border-t border-white/10 space-y-1.5 pb-1">
               {navLinks.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.path)}
-                  className="w-full text-left block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium"
+                  className="w-full text-left block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium cursor-pointer"
                 >
                   {link.name}
                 </button>
@@ -230,7 +236,7 @@ export default function Navbar({ onApplyClick, theme, onThemeToggle }) {
                   setMobileMenuOpen(false);
                   window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
                 }}
-                className="w-full mt-2 bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-bold py-3 rounded-xl"
+                className="w-full mt-2 bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-bold py-3 rounded-xl cursor-pointer"
               >
                 Apply Now
               </button>
