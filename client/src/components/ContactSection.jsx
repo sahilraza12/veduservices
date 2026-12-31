@@ -26,6 +26,10 @@ export default function ContactSection({ selectedCourse }) {
     setError("");
 
     const { name, phone, email, interestedIn } = formData;
+    const whatsappUrl = `https://wa.me/917986067505?text=${encodeURIComponent(
+      `Hello V Education Services,\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nInterested In: ${interestedIn}\n\nPlease guide me.`
+    )}`;
+    const whatsappWindow = window.open("", "_blank");
 
     try {
       await submitEnquiry({
@@ -36,18 +40,14 @@ export default function ContactSection({ selectedCourse }) {
       setSubmitted(true);
       setFormData({ name: "", phone: "", email: "", interestedIn: "" });
 
-      try {
-        window.open(
-          `https://wa.me/917986067505?text=${encodeURIComponent(
-            `Hello V Education Services,\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nInterested In: ${interestedIn}\n\nPlease guide me.`
-          )}`,
-          "_blank",
-          "noopener,noreferrer"
-        );
-      } catch (_) {
-        // Ignore popup blocker errors
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+        whatsappWindow.location.href = whatsappUrl;
+      } else {
+        window.location.assign(whatsappUrl);
       }
     } catch (err) {
+      whatsappWindow?.close();
       console.error("Enquiry submit error:", err);
       setError(
         err.response?.data?.message ||

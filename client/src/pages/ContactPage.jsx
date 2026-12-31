@@ -40,15 +40,18 @@ export default function ContactPage({ selectedCourse = "" }) {
     e.preventDefault();
     setLoading(true);
     setError("");
+    const whatsappWindow = window.open("", "_blank");
 
     try {
       await submitEnquiry(formData);
       const message = `Hello V Education Services,\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nInterested In: ${formData.interestedIn}\nMessage: ${formData.message || "Please guide me."}`;
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+        whatsappWindow.location.href = whatsappUrl;
+      } else {
+        window.location.assign(whatsappUrl);
+      }
       setSubmitted(true);
       setFormData({
         name: "",
@@ -58,6 +61,7 @@ export default function ContactPage({ selectedCourse = "" }) {
         message: "",
       });
     } catch (err) {
+      whatsappWindow?.close();
       setError(
         err.response?.data?.message ||
           (err.code === "ERR_NETWORK"
