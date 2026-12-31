@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Send, CheckCircle2, Compass, HeartHandshake } from "lucide-react";
+import { Send, CheckCircle2, Compass, HeartHandshake, MessageCircle } from "lucide-react";
 import { courseStreams } from "../data/coursesData";
 import { submitEnquiry } from "../services/api";
 
@@ -13,6 +13,7 @@ export default function ContactSection({ selectedCourse }) {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState("");
 
   useEffect(() => {
     if (selectedCourse) {
@@ -29,6 +30,7 @@ export default function ContactSection({ selectedCourse }) {
     const whatsappUrl = `https://wa.me/917986067505?text=${encodeURIComponent(
       `Hello V Education Services,\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nInterested In: ${interestedIn}\n\nPlease guide me.`
     )}`;
+
     const whatsappWindow = window.open("", "_blank");
 
     try {
@@ -37,6 +39,7 @@ export default function ContactSection({ selectedCourse }) {
         source: "Website Contact Form",
       });
 
+      setLastWhatsappUrl(whatsappUrl);
       setSubmitted(true);
       setFormData({ name: "", phone: "", email: "", interestedIn: "" });
 
@@ -137,9 +140,20 @@ export default function ContactSection({ selectedCourse }) {
                   <p className="text-sm text-slate-600 dark:text-slate-300">
                     Thank you! Our admission counselor will reach out to you soon.
                   </p>
+                  {lastWhatsappUrl && (
+                    <a
+                      href={lastWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Chat on WhatsApp
+                    </a>
+                  )}
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 underline cursor-pointer"
+                    className="block mx-auto text-xs font-semibold text-emerald-700 dark:text-emerald-400 underline cursor-pointer"
                   >
                     Submit another enquiry
                   </button>
